@@ -10,7 +10,7 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 # This is the whole dependency declaration py-controller needs: it creates a
 # venv from this file, so the adapter gets its own isolated package set.
-dependencies = ["iobroker>=0.9.0"]
+dependencies = ["iobroker>=0.10.0"]
 
 [project.scripts]
 iobroker-pyexample = "pyexample.__main__:main"
