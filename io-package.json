@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "pyexample",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "titleLang": {
       "en": "Python Example",
       "de": "Python-Beispiel"
@@ -40,6 +40,10 @@
       }
     ],
     "news": {
+      "0.0.3": {
+        "en": "Takes the start file from main of package.json and requires js-controller 8.0.2 and py-controller 0.1.2. The simulated device read runs in a worker thread, and the README explains how a Python adapter is built",
+        "de": "Nimmt die Startdatei aus main der package.json und benötigt js-controller 8.0.2 und py-controller 0.1.2. Das simulierte Lesen des Geräts läuft in einem Worker-Thread, und die README erklärt, wie ein Python-Adapter aufgebaut ist"
+      },
       "0.0.1": {
         "en": "Initial example",
         "de": "Erstes Beispiel"
