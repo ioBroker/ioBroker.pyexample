@@ -7,6 +7,7 @@
     "email": "dogafox@gmail.com"
   },
   "license": "MIT",
+  "main": "python/pyexample/__main__.py",
   "keywords": [
     "ioBroker",
     "python",
