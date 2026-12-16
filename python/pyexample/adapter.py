@@ -62,16 +62,27 @@ class PyExampleAdapter(Adapter):
             f"Publishing every {self.interval}s with amplitude {self.amplitude}"
         )
 
+    def _read_sensor(self) -> float:
+        """Stands in for a synchronous driver call: a serial read, ``requests.get``, a vendor library.
+
+        Such a call blocks. Made directly in a coroutine, it would stop the whole adapter while it
+        waits -- the heartbeat, ``sigKill``, messages and state changes all run in the same event
+        loop. That is why ``_measure`` runs it in a worker thread with ``asyncio.to_thread``.
+
+        Running in that thread, it must not call the adapter: the SDK is not thread-safe. It only
+        returns the value, and the event loop writes it.
+        """
+        time.sleep(0.2)  # the time a real device takes to answer
+        return round(20 + self.amplitude * math.sin(time.time() / 10), 2)
+
     async def _measure(self) -> None:
-        """Stands in for a real measurement source."""
-        try:
-            while True:
-                value = round(20 + self.amplitude * math.sin(time.time() / 10), 2)
-                # ack=True: a confirmed reading, not a command.
-                await self.set_state("temperature", value, ack=True)
-                await asyncio.sleep(self.interval)
-        except asyncio.CancelledError:
-            raise
+        """Polls the simulated device every ``interval`` seconds."""
+        while True:
+            value = await asyncio.to_thread(self._read_sensor)
+            # ack=True: a confirmed reading, not a command.
+            await self.set_state("temperature", value, ack=True)
+            # asyncio.sleep, never time.sleep: this one lets the event loop run meanwhile.
+            await asyncio.sleep(self.interval)
 
     async def on_state_change(self, id: str, state: State | None) -> None:
         if state is None:
